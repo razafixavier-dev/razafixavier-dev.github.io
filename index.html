@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BEIRVE — Bureau d’études IRVE (France)</title>
+  <meta name="description" content="BEIRVE : bureau d’études IRVE en France. Dimensionnement, notes de calcul, schémas unifilaires, synoptiques, dossiers ENEDIS/CONSUEL, plans Revit/AutoCAD." />
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --panel:#111a2e;
+      --card:#0f172a;
+      --text:#e6e9f2;
+      --muted:#a7b0c2;
+      --line:rgba(255,255,255,.08);
+      --accent:#7c5cff;
+      --accent2:#22c55e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(900px 500px at 20% 0%, rgba(124,92,255,.25), transparent 60%),
+                  radial-gradient(800px 500px at 90% 10%, rgba(34,197,94,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 18px; border:1px solid var(--line); border-radius:999px;
+      background:rgba(17,26,46,.65); backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      position: sticky; top:14px; z-index: 10;
+    }
+    .brand{display:flex; gap:10px; align-items:center; text-decoration:none}
+    .logo{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), rgba(124,92,255,.35));
+      display:grid; place-items:center; font-weight:800;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .brand b{letter-spacing:.3px}
+    .navlinks{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+    .navlinks a{
+      text-decoration:none; color:var(--muted); font-size:14px;
+      padding:8px 10px; border-radius:999px;
+    }
+    .navlinks a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .btn{
+      display:inline-flex; gap:10px; align-items:center; justify-content:center;
+      padding:12px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      text-decoration:none; font-weight:600;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent), rgba(124,92,255,.5));
+      border-color: rgba(124,92,255,.6);
+    }
+    .btn.green{
+      background: linear-gradient(135deg, var(--accent2), rgba(34,197,94,.35));
+      border-color: rgba(34,197,94,.55);
+    }
+    .hero{
+      padding:54px 0 24px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .panel{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(15,23,42,.72);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-left{padding:30px}
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      color:var(--muted); font-weight:600; font-size:14px;
+      border:1px solid var(--line);
+      padding:8px 12px; border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    .dot{width:8px;height:8px;border-radius:50%; background: var(--accent2); box-shadow: 0 0 0 4px rgba(34,197,94,.15)}
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.1;
+      letter-spacing:-.6px;
+    }
+    .lead{color:var(--muted); font-size:16px; max-width: 56ch}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .badge{
+      font-size:13px; color:var(--muted);
+      border:1px solid var(--line);
+      padding:8px 10px; border-radius:999px;
+      background: rgba(255,255,255,.03);
+    }
+    .hero-right{
+      padding:18px;
+      display:grid;
+      gap:12px;
+    }
+    .stat{
+      padding:16px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(17,26,46,.55);
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-size:13px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    .card{
+      grid-column: span 6;
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(17,26,46,.55);
+      box-shadow: var(--shadow);
+    }
+    .card h3{margin:0 0 8px; font-size:18px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .card ul{margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:14px}
+    .card li{margin:6px 0}
+    .section{margin:34px 0}
+    .section h2{margin:0 0 8px; font-size:26px}
+    .section .sub{margin:0; color:var(--muted)}
+    .process .card{grid-column: span 4}
+    .pricing .card{grid-column: span 6}
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .contact .panel{padding:22px}
+    .field{
+      display:flex; flex-direction:column; gap:6px; margin:10px 0;
+    }
+    .field label{font-size:13px; color:var(--muted)}
+    .field input, .field textarea{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text);
+      padding:12px 12px;
+      outline:none;
+      font-size:14px;
+    }
+    .field textarea{min-height:110px; resize:vertical}
+    .footer{
+      padding:26px 0 40px;
+      color: var(--muted);
+      font-size:13px;
+      border-top:1px solid var(--line);
+      margin-top:30px;
+    }
+    .two{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+    .smalllinks a{color:var(--muted); text-decoration:none; margin-right:12px}
+    .smalllinks a:hover{color:var(--text)}
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr}
+      .process .card{grid-column: span 6}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .card{grid-column: span 12}
+      .process .card{grid-column: span 12}
+      .pricing .card{grid-column: span 12}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="#top">
+        <div class="logo">B</div>
+        <div>
+          <b>BEIRVE</b><br/>
+          <span style="color:var(--muted); font-size:12px;">Bureau d’études IRVE — France</span>
+        </div>
+      </a>
+      <nav class="navlinks" aria-label="Navigation">
+        <a href="#services">Services</a>
+        <a href="#livrables">Livrables</a>
+        <a href="#process">Méthode</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn primary" href="#contact">Demander un devis</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="panel hero-left">
+          <div class="kicker"><span class="dot"></span> Spécialiste IRVE (AC / DC) • Résidentiel & tertiaire</div>
+          <h1>Études électriques IRVE<br/>claires, conformes, exploitables.</h1>
+          <p class="lead">
+            BEIRVE accompagne installateurs, syndics, promoteurs et entreprises :
+            <b>dimensionnement</b>, <b>notes de calcul</b>, <b>schémas</b> et <b>dossiers</b> pour des projets IRVE
+            partout en <b>France</b>.
+          </p>
+
+          <div class="cta">
+            <a class="btn green" href="mailto:contact@beirve.com?subject=Demande%20d%27%C3%A9tude%20IRVE">Écrire par mail</a>
+            <a class="btn" href="tel:+33970123456">Appeler : 09 70 12 34 56</a>
+            <a class="btn" href="#livrables">Voir les livrables</a>
+          </div>
+
+          <div class="badges">
+            <div class="badge">Parking / copropriété</div>
+            <div class="badge">Tertiaire / ERP</div>
+            <div class="badge">Bilan de puissance & sélectivité</div>
+            <div class="badge">Revit / AutoCAD</div>
+          </div>
+        </div>
+
+        <aside class="panel hero-right" aria-label="Chiffres clés">
+          <div class="stat">
+            <b>Réactivité</b>
+            <span>Devis rapide + échanges simples (mail / téléphone)</span>
+          </div>
+          <div class="stat">
+            <b>Conformité</b>
+            <span>Livrables structurés, cohérents, prêts à exploiter sur chantier</span>
+          </div>
+          <div class="stat">
+            <b>Objectif</b>
+            <span>Réduire les aller-retours et sécuriser la mise en œuvre IRVE</span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="services" class="section">
+        <h2>Services</h2>
+        <p class="sub">Ce que tu peux me confier (pack ou à la carte).</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Dimensionnement IRVE</h3>
+            <p>Calculs et choix techniques adaptés au site et à l’usage.</p>
+            <ul>
+              <li>Puissances, simultanéité, contraintes d’abonnement</li>
+              <li>Sections / protections / chutes de tension</li>
+              <li>Architecture (TGBT, TD, dérivations, etc.)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Dossiers & coordination</h3>
+            <p>Documentation claire pour avancer vite avec les bons interlocuteurs.</p>
+            <ul>
+              <li>Dossier technique, synoptique, repérage</li>
+              <li>Préparation éléments pour échanges ENEDIS / CONSUEL</li>
+              <li>Support installateur (clarification + mise au propre)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="livrables" class="section">
+        <h2>Livrables</h2>
+        <p class="sub">Sorties “propres” : tu peux poser, chiffrer, valider.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Schémas</h3>
+            <p>Unifilaires + synoptiques IRVE compréhensibles.</p>
+            <ul>
+              <li>Schéma unifilaire (TGBT/TD/IRVE)</li>
+              <li>Synoptique distribution / protections</li>
+              <li>Repérage & légendes</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Notes de calcul</h3>
+            <p>Justification des choix et sécurisation technique.</p>
+            <ul>
+              <li>Bilan de puissance IRVE</li>
+              <li>Courants d’emploi, choix DDR/DB, sélectivité</li>
+              <li>Chutes de tension & sections</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Plans</h3>
+            <p>Plans simples et exploitables.</p>
+            <ul>
+              <li>Implantations bornes</li>
+              <li>Chemins de câbles / réservations</li>
+              <li>Revit / AutoCAD (selon besoin)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Support chantier</h3>
+            <p>Pour éviter les erreurs et les retours coûteux.</p>
+            <ul>
+              <li>Clarifications techniques</li>
+              <li>Mise à jour de documents</li>
+              <li>Check-list de conformité</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" class="section process">
+        <h2>Méthode</h2>
+        <p class="sub">Simple, rapide, sans blabla.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>1) Cadrage</h3>
+            <p>Tu envoies plans + contraintes (site, puissances, usage, objectifs).</p>
+          </div>
+          <div class="card">
+            <h3>2) Étude</h3>
+            <p>Dimensionnement + choix techniques + cohérence protections/sections.</p>
+          </div>
+          <div class="card">
+            <h3>3) Livraison</h3>
+            <p>PDF + fichiers sources si besoin, avec repérage clair et versionnage.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="panel">
+          <h2>Contact</h2>
+          <p class="sub">Décris ton projet, je réponds rapidement.</p>
+
+          <div class="two" style="margin:14px 0 6px;">
+            <a class="btn green" href="mailto:contact@beirve.com?subject=Projet%20IRVE%20-%20Demande%20de%20devis&body=Bonjour%2C%0A%0AType%20de%20site%20%3A%20(copro%2Ftertiaire%2FERP)%0ANombre%20de%20points%20de%20charge%20%3A%20%0APuissance%2Fabonnement%20disponible%20%3A%20%0AVille%2F%20France%20%3A%20%0AD%C3%A9lai%20souhait%C3%A9%20%3A%20%0A%0AMerci%20!">
+              contact@beirve.com
+            </a>
+            <a class="btn" href="tel:+33970123456">09 70 12 34 56</a>
+          </div>
+
+          <form onsubmit="return false;">
+            <div class="field">
+              <label>Nom / Société</label>
+              <input placeholder="Ex : Dupont Énergie" />
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input placeholder="Ex : vous@entreprise.fr" />
+            </div>
+            <div class="field">
+              <label>Projet</label>
+              <textarea placeholder="Type de site, nb de bornes, puissances, contraintes, délais…"></textarea>
+            </div>
+            <p style="color:var(--muted); font-size:13px; margin:10px 0 0;">
+              (Formulaire non connecté : pour l’instant, clique sur le bouton email au-dessus.)
+            </p>
+          </form>
+        </div>
+
+        <div class="panel" style="padding:22px">
+          <h2>Zones & clients</h2>
+          <p class="sub">France entière (à distance).</p>
+
+          <div class="grid" style="margin-top:12px">
+            <div class="card" style="grid-column: span 12">
+              <h3>Pour qui ?</h3>
+              <p>Installateurs IRVE • Syndics • Entreprises • Promoteurs • AMO</p>
+            </div>
+            <div class="card" style="grid-column: span 12">
+              <h3>Types de projets</h3>
+              <p>Parkings de copropriété • Bureaux • ERP • Flottes d’entreprise • Dépôts</p>
+            </div>
+            <div class="card" style="grid-column: span 12">
+              <h3>Promesse</h3>
+              <p>Des documents lisibles, cohérents, qui évitent les erreurs et les retours.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="two">
+          <div>© <span id="y"></span> BEIRVE — Bureau d’études IRVE (France)</div>
+          <div class="smalllinks">
+            <a href="#" onclick="alert('À compléter : éditeur, SIRET, adresse, hébergeur, contact.');return false;">Mentions légales</a>
+            <a href="mailto:contact@beirve.com">Email</a>
+            <a href="tel:+33970123456">Téléphone</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
